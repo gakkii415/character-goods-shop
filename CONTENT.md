@@ -49,11 +49,11 @@
 ## Project Content Maturity
 
 - Content value / audience / use context:
-- Content types / structure / quality bar:
+- Content types / structure / quality bar: 5人のプロフィール、新作と種類別の商品、物語とアニメのお知らせ、縦横の壁紙。すべて日本語で、商品とプロフィールの姿をそろえる。
 - Current maturity / coverage / depth:
 - Core content set / completion criteria:
 - Next target state:
 - Expansion Set:
 - Deferred or rejected areas / reasons:
-- Sources / freshness / maintenance:
-- Durable content decisions:
+- Sources / freshness / maintenance: 架空のアニメに向けた創作。商品は写真風の生成画像を使ったイメージとして紹介する。実在の販売・放送情報と混同させない。
+- Durable content decisions: モフは白い毛とピンクの角、ピピは長い耳と笑顔、ルルは水色で眠そうな目、ポンは丸い耳と黄色いしま模様、ムムは薄紫のとがった耳。

@@ -350,14 +350,17 @@ Yesの場合、装飾を追加する前に、構成、情報階層、コンテ�
 
 ## Project Direction
 
-- Product / users / primary task:
-- Context of use / target devices:
-- Desired impression:
-- Information density / hierarchy:
-- Reference products / source URLs:
-- Selected reference dimensions / what to borrow:
-- What not to copy / avoid:
+- Product / users / primary task: 子ども、保護者、コレクターが5人に出会い、好きなキャラクターや種類からグッズを選ぶ。
+- Context of use / target devices: スマートフォンでの短い閲覧とパソコンでの比較。タッチ、マウス、キーボードに対応。
+- Desired impression: 雲と星の間を旅する5人が主役。表情やシルエットを絵と商品写真で見比べられる。
+- Information density / hierarchy: 最初に物語の絵を大きく、商品比較は写真と短い名前を中心にし、細かな説明は選んだときに表示する。
+- Reference products / source URLs: サンリオ公式トップ https://www.sanrio.co.jp/
+- Selected reference dimensions / what to borrow: ロゴと操作群を分け、絵と短い日本語で入口を示し、特集の絵は大きく、日付のある情報は白地に小さくまとめていた。入口の分かりやすさと絵と情報の強弱を生かす。
+- What not to copy / avoid: 季節の濃い緑、左右にも特集を並べる構成、常駐する会員メニューは持ち込まない。
 - Structural direction:
 - Typography / color / spacing / shape direction:
 - Motion / responsive direction:
 - Durable design decisions:
+
+メインは青空と雲の輪を背景に、5人が地球とタイトルを囲む一枚絵。スマートフォンでは同じ情景の縦構図に入れ替える。肖像は左から順に現れ、動きを減らす設定では即座に表示する。
+本文と操作は M PLUS Rounded 1c、数字は Nunito Sans、詳細ボタンは DotGothic16。通常の見出し40px（狭い画面28px）、商品名17px、説明と補助情報12px。墨色は茶、見出しは灰褐色、クリームの背景と薄いベージュの商品面。影を重ねず、12pxの間隔と24〜30pxの角丸を使う。商品は全体が収まるように表示し、物語の写真は端まで見せる。詳細画面でもこの区別を保つ。

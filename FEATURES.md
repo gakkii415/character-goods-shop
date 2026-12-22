@@ -46,11 +46,11 @@
 
 ## Project Feature Maturity
 
-- Product / users / core outcome:
+- Product / users / core outcome: 親子やコレクターが好きなキャラクターからグッズを探し、お買い物メモを残せる静的サイト。
 - Current maturity:
-- Core feature set / completion criteria:
+- Core feature set / completion criteria: キャラクター別・種類別の選択、商品詳細、絵柄と数量の選択、メモの保存、アニメ記事、壁紙のダウンロード。
 - Next target state:
 - Expansion Set:
-- Deferred or rejected items / reasons:
-- Important flows / states / data decisions:
+- Deferred or rejected items / reasons: 販売条件の確定と決済サービスの接続までは受注しない。
+- Important flows / states / data decisions: カートはブラウザ内で保持する。保存不可の場合は画面内で使えるようにし、再読み込みで失われる旨を示す。
 - Durable feature decisions:

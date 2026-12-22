@@ -1,4 +1,1683 @@
-<!doctype html>
-<html lang="ja"><meta charset="utf-8"><title>準備中</title><body><main>準備中</main>
-<!-- app-version:start --><small id="app-version">v1</small><!-- app-version:end -->
-</body></html>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="images/icon.png">
+  <meta name="description" content="宇宙から、かわいいがやってきた。モフ、ピピ、ルル、ポン、ムムの5人に会える、もふもふ惑星の公式サイト。新作グッズやアニメのお知らせ、壁紙をお届けします。">
+  <title>もふもふ惑星 (MOFU MOFU PLANET)｜公式サイト</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@400;700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Grounds */
+      --bg-page: #ffffff;
+      --bg-cream: #fdf8ec;
+      --bg-hero-sky: #a4c0df;
+      --bg-banner-peach: #edd1bb;
+
+      /* Ink */
+      --ink-main: #6e625a;
+      --ink-desc: #8b857d;
+      --ink-footer-sub: #8c8278;
+      --ink-legal: #9a9085;
+
+      /* Headings */
+      --head-character: #8e866d;
+      --head-section: #7c746a;
+      --head-news-alt: #7b7267;
+      --head-world: #8a7d6b;
+      --head-wallpaper: #8e836d;
+
+      /* Eyebrows */
+      --eyebrow-sage: #b4b79b;
+      --eyebrow-taupe: #b3ab93;
+
+      /* Rules */
+      --rule-view: #bcb6aa;
+      --rule-footer: #bbb5a8;
+
+      /* Surfaces */
+      --surf-nav: #f1e5d8;
+      --surf-portrait: #f1e4d7;
+      --surf-product: #f1e5d8;
+      --surf-news-meta: #f1e5d8;
+      --surf-category: #f2e5d8;
+      --surf-banner-btn: #f2e4d8;
+      --surf-world-btn: #f1e5d9;
+      --surf-social: #f1e4d6;
+      --surf-news-img: #f3f3f3;
+
+      /* Logo accents */
+      --logo-m: #d2a176;
+      --logo-o: #bda0d3;
+      --logo-u: #f2c230;
+
+      /* Fonts */
+      --font-sans: 'Nunito Sans', 'M PLUS Rounded 1c', sans-serif;
+      --font-round: 'M PLUS Rounded 1c', sans-serif;
+      --font-dot: 'DotGothic16', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-page);
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--ink-main);
+      font-family: var(--font-round);
+      font-weight: 400;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Navigation Pill (shared by Hero & World band) */
+    .nav-pill {
+      position: absolute;
+      top: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      background-color: var(--surf-nav);
+      border-radius: 20px;
+      padding: 14px 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      min-height: 42px;
+      white-space: nowrap;
+    }
+
+    .nav-pill a {
+      font-family: var(--font-round);
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--ink-main);
+      line-height: 1;
+      position: relative;
+      padding: 2px 0;
+    }
+
+    .nav-pill a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 1px;
+      background-color: var(--ink-main);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 180ms ease;
+    }
+
+    .nav-pill a:hover::after,
+    .nav-pill a:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    /* VIEW Pill */
+    .view-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-dot);
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--ink-main);
+      border: 1px solid var(--rule-view);
+      border-radius: 30px;
+      padding: 8px 20px;
+      line-height: 1;
+      min-height: 38px;
+      background-color: transparent;
+      transition: border-color 150ms ease, transform 120ms ease;
+    }
+
+    .view-pill:hover,
+    .view-pill:focus-visible {
+      border-color: var(--ink-main);
+    }
+
+    .view-pill:active {
+      transform: scale(0.97);
+    }
+
+    /* See More Pill */
+    .see-more-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-round);
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--ink-main);
+      background-color: var(--surf-news-meta);
+      border-radius: 25px;
+      padding: 8px 18px;
+      line-height: 1.2;
+      transition: background-color 150ms ease, transform 120ms ease;
+    }
+
+    .see-more-pill:hover,
+    .see-more-pill:focus-visible {
+      background-color: var(--surf-portrait);
+    }
+
+    .see-more-pill:active {
+      transform: scale(0.97);
+    }
+
+    /* Eyebrows & Section Headings */
+    .section-header {
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-family: var(--font-round);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+    }
+
+    .eyebrow--sage {
+      color: var(--eyebrow-sage);
+    }
+
+    .eyebrow--taupe {
+      color: var(--eyebrow-taupe);
+    }
+
+    .section-title {
+      font-family: var(--font-sans);
+      font-size: 40px;
+      line-height: 48px;
+      font-weight: 400;
+      letter-spacing: 1px;
+      color: var(--head-section);
+    }
+
+    /* ==========================================================================
+       1. HERO
+       ========================================================================== */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 770px;
+      background-color: var(--bg-hero-sky);
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.04);
+      animation: heroSettle 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero .nav-pill {
+      opacity: 0;
+      transform: translate(-50%, -8px);
+      animation: navDropIn 500ms cubic-bezier(0.22, 1, 0.36, 1) 200ms forwards;
+    }
+
+    .hero-tagline {
+      position: absolute;
+      left: 50%;
+      top: 68%;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      font-family: var(--font-sans);
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: 4px;
+      color: #ffffff;
+      text-align: center;
+      white-space: nowrap;
+      opacity: 0;
+      text-shadow: 0 1px 12px rgba(110, 98, 90, 0.25);
+      animation: taglineBreath 700ms cubic-bezier(0.22, 1, 0.36, 1) 450ms forwards;
+    }
+
+    @keyframes heroSettle {
+      from { transform: scale(1.04); }
+      to { transform: scale(1); }
+    }
+
+    @keyframes navDropIn {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -8px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+
+    @keyframes taglineBreath {
+      from {
+        opacity: 0;
+        letter-spacing: 4px;
+      }
+      to {
+        opacity: 1;
+        letter-spacing: 2px;
+      }
+    }
+
+    /* ==========================================================================
+       2. CHARACTER INTRO (CREAM FIELD)
+       ========================================================================== */
+    .character-intro {
+      width: 100%;
+      background-color: var(--bg-cream);
+      padding: 82px 24px 48px;
+      min-height: 515px;
+      text-align: center;
+    }
+
+    .character-intro .section-title {
+      margin-top: 22px;
+      line-height: 52px;
+      color: var(--head-character);
+    }
+
+    .character-panel-wrap {
+      max-width: 1084px;
+      margin: 64px auto 0;
+      border-radius: 30px;
+      overflow: hidden;
+      background-color: var(--bg-cream);
+    }
+
+    .character-panel-img {
+      width: 100%;
+      height: 365px;
+      object-fit: cover;
+      border-radius: 30px;
+      display: block;
+    }
+
+    /* Scroll reveal: Character panel bottom-up uncover */
+    .js-ready .character-panel-img {
+      clip-path: inset(100% 0 0 0 round 30px);
+      transition: clip-path 800ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .js-ready .character-panel-img.is-visible {
+      clip-path: inset(0 0 0 0 round 30px);
+    }
+
+    /* ==========================================================================
+       3. CHARACTER PORTRAITS (5 CARDS)
+       ========================================================================== */
+    .character-portraits {
+      max-width: 1161px;
+      margin: 36px auto 0;
+      padding: 0;
+    }
+
+    .portrait-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .portrait-card {
+      position: relative;
+      height: 365px;
+      background-color: var(--surf-portrait);
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 42px;
+      overflow: hidden;
+    }
+
+    .portrait-card img {
+      width: 72%;
+      max-height: 240px;
+      object-fit: contain;
+      transition: transform 250ms ease;
+    }
+
+    .portrait-card:hover img,
+    .portrait-card:focus-visible img {
+      transform: scale(1.03);
+    }
+
+    .portrait-name {
+      position: absolute;
+      bottom: 13px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-round);
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink-main);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    /* Signature scroll reveal: 5 cards rise 20px left to right */
+    .js-ready .portrait-card {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .js-ready .portrait-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       4. NEW GOODS (CATALOGUE)
+       ========================================================================== */
+    .new-goods {
+      max-width: 1104px;
+      margin: 0 auto;
+      padding: 115px 0 100px;
+    }
+
+    .new-goods .section-title {
+      margin-top: 20px;
+    }
+
+    .goods-grid {
+      margin-top: 60px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      column-gap: 12px;
+      row-gap: 40px;
+    }
+
+    .product-card {
+      position: relative;
+      height: 302px;
+      background-color: var(--surf-product);
+      border-radius: 25px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .product-name {
+      font-family: var(--font-sans);
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--ink-main);
+      line-height: 1.3;
+    }
+
+    .product-desc {
+      margin-top: 8px;
+      font-family: var(--font-round);
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--ink-desc);
+      max-width: 95%;
+    }
+
+    .product-media {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 10px 6px;
+      overflow: hidden;
+    }
+
+    .product-media img {
+      max-height: 155px;
+      width: auto;
+      object-fit: contain;
+      transition: transform 250ms ease;
+    }
+
+    /* Scroll settle for product cutouts */
+    .js-ready .product-media img {
+      transform: scale(1.03);
+      transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .js-ready .product-media img.is-visible {
+      transform: scale(1);
+    }
+
+    .product-card:hover .product-media img.is-visible,
+    .product-card:hover .product-media img {
+      transform: scale(1.03);
+      transition: transform 250ms ease;
+    }
+
+    .product-card .view-pill {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+    }
+
+    /* ==========================================================================
+       5. CATEGORIES (5 TILES)
+       ========================================================================== */
+    .categories {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 70px 32px 65px;
+    }
+
+    .categories-inner {
+      max-width: 1376px;
+      margin: 0 auto;
+    }
+
+    .categories .section-title {
+      margin-top: 22px;
+    }
+
+    .category-grid {
+      margin-top: 63px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .category-tile {
+      position: relative;
+      height: 255px;
+      background-color: var(--surf-category);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .category-tile img {
+      width: 78%;
+      height: 195px;
+      object-fit: contain;
+      object-position: center bottom;
+      margin-bottom: 18px;
+      transition: transform 250ms ease;
+    }
+
+    .category-tile:hover img,
+    .category-tile:focus-visible img {
+      transform: scale(1.03);
+    }
+
+    .category-label {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-sans);
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--ink-main);
+      line-height: 1.2;
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    /* ==========================================================================
+       6. WORLD BAND (HALF PHOTO / HALF ILLUSTRATION + COPY)
+       ========================================================================== */
+    .world-band {
+      position: relative;
+      width: 100%;
+      height: 440px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+    }
+
+    .world-left {
+      position: relative;
+      height: 440px;
+      border-radius: 30px 0 0 30px;
+      overflow: hidden;
+      background-color: var(--bg-cream);
+    }
+
+    .world-left img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .world-right {
+      position: relative;
+      height: 440px;
+      background-color: var(--bg-cream);
+      border-radius: 0 30px 30px 0;
+      overflow: hidden;
+      padding: 80px 36px 40px;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .world-right-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+      opacity: 0.34;
+      pointer-events: none;
+    }
+
+    .world-copy {
+      position: relative;
+      z-index: 2;
+      max-width: 420px;
+    }
+
+    .world-copy .section-title {
+      margin-top: 20px;
+      color: var(--head-world);
+    }
+
+    .world-btn {
+      margin-top: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--surf-world-btn);
+      border-radius: 30px;
+      padding: 7px 18px;
+      font-family: var(--font-dot);
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--ink-main);
+      line-height: 1;
+      min-height: 30px;
+      border: none;
+      transition: background-color 150ms ease, transform 120ms ease;
+    }
+
+    .world-btn:hover,
+    .world-btn:focus-visible {
+      background-color: var(--surf-portrait);
+    }
+
+    .world-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Scroll reveal: World band uncovers outward from shared center seam */
+    .js-ready .world-left img {
+      clip-path: inset(0 0 0 100%);
+      transition: clip-path 800ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .js-ready .world-right-bg {
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 800ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .js-ready .world-band.is-visible .world-left img,
+    .js-ready .world-band.is-visible .world-right-bg {
+      clip-path: inset(0 0 0 0);
+    }
+
+    /* ==========================================================================
+       7. ANIME NEWS (3 CARDS)
+       ========================================================================== */
+    .anime-news {
+      max-width: 1104px;
+      margin: 0 auto;
+      padding: 110px 0 100px;
+    }
+
+    .anime-news .section-title {
+      margin-top: 20px;
+    }
+
+    .news-grid {
+      margin-top: 60px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .news-card {
+      background-color: var(--bg-page);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .news-thumb {
+      width: 100%;
+      height: 286px;
+      background-color: var(--surf-news-img);
+      overflow: hidden;
+    }
+
+    .news-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 250ms ease, filter 250ms ease;
+    }
+
+    .news-card:hover .news-thumb img,
+    .news-card:focus-within .news-thumb img {
+      transform: scale(1.02);
+      filter: brightness(1.04);
+    }
+
+    .news-meta {
+      height: 48px;
+      background-color: var(--surf-news-meta);
+      padding: 0 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .news-date {
+      font-family: var(--font-round);
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--ink-main);
+    }
+
+    .news-meta .view-pill {
+      padding: 5px 14px;
+      min-height: 30px;
+      font-size: 14px;
+    }
+
+    .news-title {
+      padding: 20px 15px;
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 22px;
+      font-weight: 400;
+      color: var(--ink-main);
+    }
+
+    .news-more-wrap {
+      margin-top: 32px;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       8. WALLPAPER BANNER
+       ========================================================================== */
+    .wallpaper-banner {
+      position: relative;
+      width: 100%;
+      height: 440px;
+      background-color: var(--bg-banner-peach);
+      border-radius: 24px 24px 0 0;
+      overflow: hidden;
+    }
+
+    .wallpaper-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .wallpaper-overlay {
+      position: absolute;
+      left: 32px;
+      bottom: 26px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .wallpaper-title {
+      font-family: var(--font-sans);
+      font-size: 26px;
+      font-weight: 400;
+      color: var(--head-wallpaper);
+      line-height: 1.3;
+    }
+
+    .wallpaper-overlay .see-more-pill {
+      margin-top: 16px;
+      background-color: var(--surf-banner-btn);
+    }
+
+    .wallpaper-overlay .see-more-pill:hover,
+    .wallpaper-overlay .see-more-pill:focus-visible {
+      background-color: var(--surf-portrait);
+    }
+
+    /* ==========================================================================
+       9. FOOTER
+       ========================================================================== */
+    .site-footer {
+      width: 100%;
+      min-height: 460px;
+      background-color: var(--bg-cream);
+      padding: 68px 24px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .footer-inner {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .footer-logo {
+      font-family: var(--font-sans);
+      font-size: 40px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      color: var(--ink-main);
+      line-height: 1;
+      display: inline-block;
+    }
+
+    .footer-logo .logo-m {
+      color: var(--logo-m);
+      font-weight: 700;
+    }
+
+    .footer-logo .logo-o {
+      color: var(--logo-o);
+    }
+
+    .footer-logo .logo-u {
+      color: var(--logo-u);
+    }
+
+    .footer-columns {
+      margin-top: 65px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 0.75fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .footer-col {
+      border-top: 1px solid var(--rule-footer);
+      padding-top: 14px;
+    }
+
+    .footer-col--social {
+      border-top: none;
+      padding-top: 14px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .footer-col-title {
+      font-family: var(--font-sans);
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--ink-main);
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+
+    .footer-contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-contact-list li,
+    .footer-contact-list a {
+      font-family: var(--font-round);
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--ink-footer-sub);
+    }
+
+    .footer-link-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-link-list a {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--ink-main);
+      line-height: 1.4;
+      display: inline-block;
+      transition: opacity 150ms ease;
+    }
+
+    .footer-link-list a:hover,
+    .footer-link-list a:focus-visible {
+      opacity: 0.7;
+    }
+
+    .social-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--surf-social);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ink-main);
+      transition: background-color 150ms ease;
+    }
+
+    .social-circle:hover,
+    .social-circle:focus-visible {
+      background-color: var(--surf-nav);
+    }
+
+    .footer-legal {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 0.75fr;
+      gap: 30px;
+      font-family: var(--font-round);
+      font-size: 12px;
+      color: var(--ink-legal);
+      align-items: center;
+    }
+
+    .footer-legal-copy {
+      grid-column: 1 / 2;
+    }
+
+    .footer-legal-rights {
+      grid-column: 2 / 3;
+    }
+
+    .footer-legal-credit {
+      grid-column: 4 / 5;
+      text-align: right;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE
+       ========================================================================== */
+    @media (max-width: 1180px) {
+      .character-portraits,
+      .new-goods,
+      .anime-news {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .character-intro {
+        padding-left: 0;
+        padding-right: 0;
+      }
+      .character-panel-wrap {
+        max-width: 100%;
+        border-radius: 0;
+      }
+      .character-panel-img {
+        border-radius: 0;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .hero {
+        height: 580px;
+      }
+
+      .nav-pill {
+        width: calc(100% - 24px);
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 10px 14px;
+      }
+
+      .nav-pill a {
+        font-size: 10px;
+      }
+
+      .hero-tagline {
+        font-size: 15px;
+        white-space: normal;
+        width: 90%;
+      }
+
+      .section-title {
+        font-size: 28px;
+        line-height: 36px;
+      }
+
+      .character-intro {
+        padding: 56px 16px 32px;
+        min-height: auto;
+      }
+
+      .character-intro .section-title {
+        font-size: 27px;
+        line-height: 36px;
+      }
+
+      .character-panel-wrap {
+        margin-top: 36px;
+        border-radius: 20px;
+      }
+
+      .character-panel-img {
+        height: 250px;
+        border-radius: 20px;
+      }
+
+      .character-portraits {
+        padding: 0 16px;
+      }
+
+      .portrait-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .portrait-card {
+        height: 230px;
+      }
+
+      .portrait-card img {
+        max-height: 145px;
+      }
+
+      .new-goods {
+        padding: 72px 16px 64px;
+      }
+
+      .goods-grid {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 20px;
+      }
+
+      .product-card {
+        height: 245px;
+        padding: 14px 12px;
+      }
+
+      .product-name {
+        font-size: 13px;
+      }
+
+      .product-desc {
+        font-size: 11px;
+        line-height: 14px;
+      }
+
+      .product-media img {
+        max-height: 105px;
+      }
+
+      .product-card .view-pill {
+        font-size: 13px;
+        padding: 5px 12px;
+        min-height: 30px;
+        right: 12px;
+        bottom: 12px;
+      }
+
+      .categories {
+        padding: 56px 16px 48px;
+      }
+
+      .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .category-tile {
+        height: 190px;
+      }
+
+      .category-tile img {
+        height: 140px;
+      }
+
+      .category-label {
+        font-size: 14px;
+      }
+
+      .world-band {
+        height: auto;
+        grid-template-columns: 1fr;
+      }
+
+      .world-left {
+        height: 300px;
+        border-radius: 24px 24px 0 0;
+      }
+
+      .world-right {
+        height: auto;
+        min-height: 300px;
+        border-radius: 0 0 24px 24px;
+        padding: 64px 24px 40px;
+      }
+
+      .anime-news {
+        padding: 72px 16px 64px;
+      }
+
+      .news-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .news-card {
+        min-height: 330px;
+      }
+
+      .news-thumb {
+        height: 210px;
+      }
+
+      .wallpaper-banner {
+        height: 320px;
+      }
+
+      .wallpaper-title {
+        font-size: 22px;
+      }
+
+      .site-footer {
+        padding: 48px 16px 20px;
+      }
+
+      .footer-logo {
+        font-size: 29px;
+      }
+
+      .footer-columns {
+        margin-top: 40px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+
+      .footer-col--social {
+        justify-content: flex-start;
+      }
+
+      .footer-legal {
+        margin-top: 40px;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .footer-legal-copy,
+      .footer-legal-rights,
+      .footer-legal-credit {
+        grid-column: auto;
+        text-align: left;
+      }
+    }
+
+    /* ==========================================================================
+       REDUCED MOTION
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .hero-bg,
+      .hero .nav-pill,
+      .hero-tagline,
+      .js-ready .character-panel-img,
+      .js-ready .portrait-card,
+      .js-ready .product-media img,
+      .js-ready .world-left img,
+      .js-ready .world-right-bg {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+      }
+
+      .hero .nav-pill {
+        transform: translateX(-50%) !important;
+      }
+
+      .hero-tagline {
+        transform: translate(-50%, -50%) !important;
+        letter-spacing: 2px !important;
+      }
+
+      .nav-pill a::after,
+      .view-pill,
+      .see-more-pill {
+        transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="shop.css">
+</head>
+<body>
+
+  <!-- 1. HERO -->
+  <header class="hero" id="top">
+    <picture>
+      <source media="(max-width: 700px)" srcset="images/mobile.webp">
+      <img fetchpriority="high"
+      class="hero-bg"
+      src="images/sky.webp"
+      alt="もふもふ惑星。地球を囲むピピ、ポン、ルル、ムム、モフ">
+    </picture>
+
+    <nav class="nav-pill" aria-label="メインナビゲーション">
+      <a href="#characters">もふもふたち</a>
+      <a href="#goods">グッズ</a>
+      <a href="#wallpaper">かべがみ</a>
+      <a href="#world">おはなし</a>
+      <a href="#news">おしらせ</a>
+      <a href="#cart" data-cart>カート</a>
+    </nav>
+
+    <p class="hero-tagline">宇宙から、かわいいがやってきた。</p>
+  </header>
+
+  <main>
+    <!-- 2. CHARACTER INTRO -->
+    <section class="character-intro" id="characters">
+      <div class="section-header">
+        <p class="eyebrow eyebrow--sage">キャラクター</p>
+        <h1 class="section-title">もふもふ惑星のなかまたち</h1>
+      </div>
+
+      <div class="character-panel-wrap">
+        <img
+          class="character-panel-img"
+          src="images/1.jpg"
+          alt="大きなしましまの木で遊ぶ5人"
+        >
+      </div>
+    </section>
+
+    <!-- 3. CHARACTER PORTRAITS -->
+    <section class="character-portraits" aria-label="キャラクター紹介">
+      <div class="portrait-grid">
+        <a href="#friend-0" class="portrait-card">
+          <img
+            src="images/2.webp"
+            alt="ピンクの角がある白いモフ" loading="lazy"
+          >
+          <span class="portrait-name">モフ</span>
+        </a>
+
+        <a href="#friend-1" class="portrait-card">
+          <img
+            src="images/3.webp"
+            alt="長い耳を広げて笑うピピ" loading="lazy"
+          >
+          <span class="portrait-name">ピピ</span>
+        </a>
+
+        <a href="#friend-2" class="portrait-card">
+          <img
+            src="images/4.webp"
+            alt="眠そうな水色のルル" loading="lazy"
+          >
+          <span class="portrait-name">ルル</span>
+        </a>
+
+        <a href="#friend-3" class="portrait-card">
+          <img
+            src="images/5.webp"
+            alt="まんまるの目のポン" loading="lazy"
+          >
+          <span class="portrait-name">ポン</span>
+        </a>
+
+        <a href="#friend-4" class="portrait-card">
+          <img
+            src="images/6.webp"
+            alt="とがった耳のムム" loading="lazy"
+          >
+          <span class="portrait-name">ムム</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. NEW GOODS -->
+    <section class="new-goods" id="goods">
+      <div class="section-header">
+        <p class="eyebrow eyebrow--taupe">グッズ</p>
+        <h2 class="section-title">新着グッズ</h2>
+      </div>
+
+      <div class="goods-grid">
+        <!-- Row 1 -->
+        <article class="product-card">
+          <h3 class="product-name">ぬいぐるみ　ルル</h3>
+          <p class="product-desc">とろんとした目は、お昼寝の合図。</p>
+          <div class="product-media">
+            <img
+              src="images/7.webp"
+              alt="ルルのぬいぐるみ" loading="lazy"
+            >
+          </div>
+          <a href="#item-0" class="view-pill">くわしく</a>
+        </article>
+
+        <article class="product-card">
+          <h3 class="product-name">クリアポーチ　ピピ</h3>
+          <p class="product-desc">星と雲をちりばめた透明ポーチ。</p>
+          <div class="product-media">
+            <img
+              src="images/8.webp"
+              alt="ピピのクリアポーチ" loading="lazy"
+            >
+          </div>
+          <a href="#item-1" class="view-pill">くわしく</a>
+        </article>
+
+        <article class="product-card">
+          <h3 class="product-name">おそろいノート</h3>
+          <p class="product-desc">表紙をかざるのはピピ、ルル、ポン。</p>
+          <div class="product-media">
+            <img
+              src="images/9.webp"
+              alt="ピピ、ルル、ポンのノート" loading="lazy"
+            >
+          </div>
+          <a href="#item-2" class="view-pill">くわしく</a>
+        </article>
+
+        <article class="product-card">
+          <h3 class="product-name">ぬいぐるみキーホルダー</h3>
+          <p class="product-desc">かばんのそばでゆらゆら揺れる、小さな3人。</p>
+          <div class="product-media">
+            <img
+              src="images/10.webp"
+              alt="3人のぬいぐるみキーホルダー" loading="lazy"
+            >
+          </div>
+          <a href="#item-3" class="view-pill">くわしく</a>
+        </article>
+
+        <!-- Row 2 -->
+        <article class="product-card">
+          <h3 class="product-name">ぬいぐるみ　ピピ</h3>
+          <p class="product-desc">長い耳をたらして、にっこり。</p>
+          <div class="product-media">
+            <img
+              src="images/11.webp"
+              alt="ピピのぬいぐるみ" loading="lazy"
+            >
+          </div>
+          <a href="#item-4" class="view-pill">くわしく</a>
+        </article>
+
+        <article class="product-card">
+          <h3 class="product-name">ぬいぐるみ　ポン</h3>
+          <p class="product-desc">両手をあげて、元気にばんざい！</p>
+          <div class="product-media">
+            <img
+              src="images/12.webp"
+              alt="ポンのぬいぐるみ" loading="lazy"
+            >
+          </div>
+          <a href="#item-5" class="view-pill">くわしく</a>
+        </article>
+
+        <article class="product-card">
+          <h3 class="product-name">ぬいぐるみ　ムム</h3>
+          <p class="product-desc">ぴんと立った耳と、ひみつの笑顔。</p>
+          <div class="product-media">
+            <img
+              src="images/13.webp"
+              alt="ムムのぬいぐるみ" loading="lazy"
+            >
+          </div>
+          <a href="#item-6" class="view-pill">くわしく</a>
+        </article>
+
+        <article class="product-card">
+          <h3 class="product-name">ぬいぐるみ　モフ</h3>
+          <p class="product-desc">ふわふわの白い毛に、ちょこんとピンクの角。</p>
+          <div class="product-media">
+            <img
+              src="images/14.webp"
+              alt="モフのぬいぐるみ" loading="lazy"
+            >
+          </div>
+          <a href="#item-7" class="view-pill">くわしく</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. CATEGORIES -->
+    <section class="categories" id="categories">
+      <div class="categories-inner">
+        <div class="section-header">
+          <p class="eyebrow eyebrow--sage">種類からさがす</p>
+          <h2 class="section-title">もふもふたちを<br>カタチにしました。</h2>
+        </div>
+
+        <div class="category-grid">
+          <a href="#type-0" class="category-tile">
+            <img
+              src="images/7.webp"
+              alt="ルル" loading="lazy"
+            >
+            <span class="category-label">ぬいぐるみ</span>
+          </a>
+
+          <a href="#type-1" class="category-tile">
+            <img
+              src="images/9.webp"
+              alt="3色のノート" loading="lazy"
+            >
+            <span class="category-label">ステーショナリー</span>
+          </a>
+
+          <a href="#type-2" class="category-tile">
+            <img
+              src="images/17.webp"
+              alt="ポン" loading="lazy"
+            >
+            <span class="category-label">キーホルダー</span>
+          </a>
+
+          <a href="#type-3" class="category-tile">
+            <img
+              src="images/18.webp"
+              alt="ピピ" loading="lazy"
+            >
+            <span class="category-label">ポーチ</span>
+          </a>
+
+          <a href="#type-4" class="category-tile">
+            <img
+              src="images/19.webp"
+              alt="5人のイラスト入りＴシャツ" loading="lazy"
+            >
+            <span class="category-label">アパレル</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. WORLD BAND -->
+    <section class="world-band" id="world">
+      <nav class="nav-pill" aria-label="サブナビゲーション">
+        <a href="#characters">もふもふたち</a>
+        <a href="#goods">グッズ</a>
+        <a href="#wallpaper">かべがみ</a>
+        <a href="#world">おはなし</a>
+      <a href="#news">おしらせ</a>
+      <a href="#cart" data-cart>カート</a>
+      </nav>
+
+      <div class="world-left">
+        <img
+          src="images/20.jpg"
+          alt="ぬいぐるみを手にお店を見つめる子どもたち" loading="lazy"
+        >
+      </div>
+
+      <div class="world-right">
+        <img
+          class="world-right-bg"
+          src="images/21.jpg"
+          alt="文房具屋さんで目を輝かせる5人" loading="lazy"
+        >
+        <div class="world-copy">
+          <p class="eyebrow eyebrow--sage">アニメ「もふもふ惑星」</p>
+          <h2 class="section-title">もふもふたちが<br>地球にやってきた！</h2>
+          <a href="#story" class="world-btn">おはなしを読む</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ANIME NEWS -->
+    <section class="anime-news" id="news">
+      <div class="section-header">
+        <p class="eyebrow eyebrow--sage">もふもふ通信</p>
+        <h2 class="section-title">アニメのおしらせ</h2>
+      </div>
+
+      <div class="news-grid">
+        <article class="news-card">
+          <div class="news-thumb">
+            <img
+              src="images/22.jpg"
+              alt="雲に包まれて眠る水色のクッション" loading="lazy"
+            >
+          </div>
+          <div class="news-meta">
+            <span class="news-date">グッズ</span>
+            <a href="#article-0" class="view-pill">読む</a>
+          </div>
+          <h3 class="news-title">ルルのお昼寝がグッズに！</h3>
+        </article>
+
+        <article class="news-card">
+          <div class="news-thumb">
+            <img
+              src="images/23.jpg"
+              alt="星をちりばめたリングノート" loading="lazy"
+            >
+          </div>
+          <div class="news-meta">
+            <span class="news-date">アニメ</span>
+            <a href="#article-1" class="view-pill">読む</a>
+          </div>
+          <h3 class="news-title">第2話「星のノート」のおはなし</h3>
+        </article>
+
+        <article class="news-card">
+          <div class="news-thumb">
+            <img
+              src="images/24.jpg"
+              alt="小さなぬいぐるみとポーチを持つ子ども" loading="lazy"
+            >
+          </div>
+          <div class="news-meta">
+            <span class="news-date">アニメ</span>
+            <a href="#article-2" class="view-pill">読む</a>
+          </div>
+          <h3 class="news-title">もふもふたちと地球へ出発！</h3>
+        </article>
+      </div>
+
+      <div class="news-more-wrap">
+        <a href="#archive" class="see-more-pill">おしらせ一覧</a>
+      </div>
+    </section>
+
+    <!-- 8. WALLPAPER BANNER -->
+    <section class="wallpaper-banner" id="wallpaper">
+      <img
+        class="wallpaper-bg"
+        src="images/25.jpg"
+        alt="大きなきのこの上でお昼寝する5人" loading="lazy"
+      >
+      <div class="wallpaper-overlay">
+        <h2 class="wallpaper-title">かべがみプレゼント</h2>
+        <a href="#download" class="see-more-pill">かべがみを選ぶ</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <a href="#top" class="footer-logo" aria-label="もふもふ惑星">
+          <span class="logo-m">も</span><span class="logo-o">ふ</span>も<span class="logo-u">ふ</span>惑星
+        </a>
+        <div class="footer-columns">
+          <div class="footer-col">
+            <h3 class="footer-col-title">もふもふ惑星</h3>
+            <ul class="footer-link-list">
+              <li><a href="#characters">キャラクター</a></li>
+              <li><a href="#world">おはなし</a></li>
+              <li><a href="#news">アニメのおしらせ</a></li>
+              <li><a href="#wallpaper">かべがみ</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">グッズ</h3>
+            <ul class="footer-link-list">
+              <li><a href="#goods">新着グッズ</a></li>
+              <li><a href="#categories">種類からさがす</a></li>
+              <li><a href="#all">すべてのグッズ</a></li>
+              <li><a href="#cart" data-cart>カート</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">ご案内</h3>
+            <ul class="footer-link-list">
+              <li><a href="#guide">グッズの楽しみ方</a></li>
+              <li><a href="#privacy">プライバシーについて</a></li>
+            </ul>
+          </div>
+          <div class="footer-col footer-col--social">
+            <a href="#top" class="social-circle" aria-label="ページの先頭へ">↑</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <span class="footer-legal-copy">&copy; もふもふ惑星</span>
+        <span class="footer-legal-rights">グッズはすべてイメージです。</span>
+        <span class="footer-legal-credit"><!-- app-version:start --><small id="app-version">v2</small><!-- app-version:end --></span>
+      </div>
+    </div>
+  </footer>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="tools">
+      <button class="see-more-pill" id="back">戻る</button>
+      <a class="see-more-pill" href="#cart" data-cart>カート</a>
+      <button class="social-circle" id="close" aria-label="閉じる">×</button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+  <script src="shop.js" defer></script>
+  <script>
+    (function () {
+      try {
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced || !('IntersectionObserver' in window)) {
+          return;
+        }
+
+        document.documentElement.classList.add('js-ready');
+
+        // 1. Character panel bottom-up reveal
+        var panelImg = document.querySelector('.character-panel-img');
+        if (panelImg) {
+          var panelObs = new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                panelImg.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.15 });
+          panelObs.observe(panelImg.parentElement);
+        }
+
+        // 2. Signature: 5 character portrait cards rise left to right, 90ms stagger
+        var portraitGrid = document.querySelector('.portrait-grid');
+        var portraitCards = document.querySelectorAll('.portrait-card');
+        if (portraitGrid && portraitCards.length) {
+          var portraitObs = new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                portraitCards.forEach(function (card, index) {
+                  card.style.transitionDelay = (index * 90) + 'ms';
+                  card.classList.add('is-visible');
+                });
+                obs.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.15 });
+          portraitObs.observe(portraitGrid);
+        }
+
+        // 3. New goods product cutouts settle from 103% inside fixed cards
+        var productImgs = document.querySelectorAll('.product-media img');
+        if (productImgs.length) {
+          var productObs = new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.15 });
+          productImgs.forEach(function (img) {
+            productObs.observe(img);
+          });
+        }
+
+        // 4. World band uncovers outward from shared center seam
+        var worldBand = document.querySelector('.world-band');
+        if (worldBand) {
+          var worldObs = new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.15 });
+          worldObs.observe(worldBand);
+        }
+      } catch (e) {
+        // Fallback: ensure all content remains visible
+        document.documentElement.classList.remove('js-ready');
+      }
+    })();
+  </script>
+</body>
+</html>
